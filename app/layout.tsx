@@ -1,10 +1,11 @@
 import type {Metadata} from "next";
 import {Vazirmatn} from "next/font/google";
 import "./globals.css";
+import ThemeProvider from "@/components/providers/theme_provider";
 
-const vazirmtn = Vazirmatn({
-    variable: "--font-vazirmtn",
-    subsets: ["arabic"],
+const vazirmatn = Vazirmatn({
+    variable: "--font-vazirmatn",
+    subsets: ["arabic", "latin"],
     display: "swap",
     weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"]
 });
@@ -17,9 +18,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: LayoutProps<"/">) {
     return (
-        <html lang="fa" dir="rtl" className={`${vazirmtn.variable} h-full antialiased`}>
+        <html lang="fa" dir="rtl" className={`${vazirmatn.variable} h-full antialiased`}>
         <body>
-        {children}
+        <ThemeProvider>
+            {children}
+        </ThemeProvider>
         </body>
         </html>
     );

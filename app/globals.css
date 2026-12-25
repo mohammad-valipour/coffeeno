@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/* ========================================
+   LIGHT THEME
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    /* Base */
+    --background: #FFFCF7;
+    --foreground: #202B2C;
+
+    /* Brand */
+    --primary: #168C83;
+    --primary-dark: #10756E;
+    --secondary: #E8F6F3;
+
+    /* Accent */
+    --accent: #F6B94A;
+    --highlight: #FF7058;
+
+    /* Text */
+    --text: #263536;
+    --muted: #818B89;
+
+    /* UI */
+    --border: #E8EDE9;
+    --surface: #FFFFFF;
+    --surface-secondary: #F5F8F5;
+
+    /* Feedback */
+    --success: #279D72;
+    --warning: #E9A43B;
+    --error: #E65D5D;
+    --info: #5299D3;
+
+    /* Focus */
+    --ring: #168C83;
 }
+
+/* ========================================
+   TAILWIND THEME
+======================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+    /* Base */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    /* Typography */
+    --font-sans: var(--font-vazirmatn);
+
+    /* Brand */
+    --color-primary: var(--primary);
+    --color-primary-dark: var(--primary-dark);
+    --color-secondary: var(--secondary);
+
+    /* Accent */
+    --color-accent: var(--accent);
+    --color-highlight: var(--highlight);
+
+    /* Text */
+    --color-text: var(--text);
+    --color-muted: var(--muted);
+
+    /* UI */
+    --color-border: var(--border);
+    --color-surface: var(--surface);
+    --color-surface-secondary: var(--surface-secondary);
+
+    /* Feedback */
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-error: var(--error);
+    --color-info: var(--info);
+
+    /* Focus */
+    --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   DARK THEME
+======================================== */
+
+.dark {
+    /* Base */
+    --background: #121D20;
+    --foreground: #F4F7F5;
+
+    /* Brand */
+    --primary: #48C9B9;
+    --primary-dark: #2BA99C;
+    --secondary: #203635;
+
+    /* Accent */
+    --accent: #FFC968;
+    --highlight: #FF816C;
+
+    /* Text */
+    --text: #F0F5F2;
+    --muted: #A0B0AC;
+
+    /* UI */
+    --border: #2A3B3B;
+    --surface: #1B292B;
+    --surface-secondary: #223334;
+
+    /* Feedback */
+    --success: #50C99A;
+    --warning: #FFC15C;
+    --error: #FF7777;
+    --info: #72B8ED;
+
+    /* Focus */
+    --ring: #48C9B9;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+}
+
+html.dark {
+    color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-vazirmatn), sans-serif;
+    transition: background-color 200ms ease,
+    color 200ms ease;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
 }
